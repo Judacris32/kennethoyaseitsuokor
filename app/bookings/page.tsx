@@ -56,7 +56,7 @@ export default function BookingsPage() {
             <Reveal delay={0.1}>
               <a
                 href={bookingMailto}
-                className="mt-5 block font-display text-[clamp(2rem,5.4vw,3.9rem)] font-extrabold leading-[1.05] transition-colors duration-500 hover:text-cobalt"
+                className="mt-4 block font-display text-[clamp(1.7rem,3.4vw,2.6rem)] font-bold leading-[1.1] transition-colors duration-500 hover:text-cobalt"
               >
                 <EmailText />
               </a>

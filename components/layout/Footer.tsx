@@ -33,7 +33,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-[0.8fr_1fr_1.5fr] lg:col-span-7">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-marigold">Explore</p>
               <ul className="mt-4 space-y-2.5">
@@ -61,7 +61,7 @@ export function Footer() {
             </div>
             <div className="col-span-2 sm:col-span-1">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-marigold">Bookings</p>
-              <a href={bookingMailto} className="mt-4 block font-display text-lg font-semibold hover:text-marigold">
+              <a href={bookingMailto} className="mt-4 block font-display text-base font-semibold hover:text-marigold">
                 <EmailText />
               </a>
               <CopyEmail className="mt-4" />
