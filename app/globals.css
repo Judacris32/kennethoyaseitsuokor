@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink font-sans text-cream antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: #f2a900;
+    color: #0b0b0b;
+  }
+  img {
+    user-select: none;
+  }
+  :focus-visible {
+    outline: 2px solid #f2a900;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  /* Italic serif accent word inside display headings */
+  .accent {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    padding-right: 0.06em;
+  }
+  /* On dark grounds: warm gold gradient */
+  .accent-gold {
+    background: linear-gradient(100deg, #ffd56b 0%, #f2a900 45%, #ff8a3d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* On light grounds: highlighter-marker swipe */
+  .accent-marker {
+    background-image: linear-gradient(transparent 58%, rgba(242, 169, 0, 0.55) 58%, rgba(242, 169, 0, 0.55) 92%, transparent 92%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    padding: 0 0.12em;
+    margin: 0 -0.04em;
+  }
+  /* On marigold grounds: cobalt ink */
+  .accent-cobalt {
+    color: #0b2a4a;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.09;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* Thin custom scrollbar for horizontal rails */
+.rail::-webkit-scrollbar {
+  height: 6px;
+}
+.rail::-webkit-scrollbar-thumb {
+  background: rgba(244, 238, 223, 0.25);
+  border-radius: 99px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Accent words pick their style from the nearest section tone */
+.tone-dark .accent-auto {
+  background: linear-gradient(100deg, #ffd56b 0%, #f2a900 45%, #ff8a3d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.tone-light .accent-auto {
+  background-image: linear-gradient(transparent 58%, rgba(242, 169, 0, 0.6) 58%, rgba(242, 169, 0, 0.6) 92%, transparent 92%);
+  padding: 0 0.12em;
+  margin: 0 -0.04em;
+}
+.tone-gold .accent-auto {
+  color: #0b2a4a;
+}
