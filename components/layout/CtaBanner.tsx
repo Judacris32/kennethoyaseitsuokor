@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { heroes } from "@/content/images";
-import { site } from "@/content/site";
+import { bookingMailto } from "@/lib/mail";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { CopyEmail } from "@/components/ui/CopyEmail";
@@ -38,7 +38,7 @@ export function CtaBanner() {
                   Start a booking
                 </Button>
               </Magnetic>
-              <Button href={`mailto:${site.email}`} variant="ghost-light" icon="mail">
+              <Button href={bookingMailto} variant="ghost-light" icon="mail">
                 Email the team
               </Button>
               <CopyEmail />

@@ -39,6 +39,7 @@ const personLd = {
   alternateName: "Ojuju Calaba",
   genre: ["Afro-fusion", "Afrobeats", "Hip-hop", "Amapiano"],
   url: base,
+  email: site.email,
   sameAs: socials.map((s) => s.href),
   award: "Best New Afro-Fusion Artist, Galaxy Music Awards 2025",
   member: {

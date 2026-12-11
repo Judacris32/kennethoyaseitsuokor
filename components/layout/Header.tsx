@@ -3,10 +3,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
-import { nav, site, socials } from "@/content/site";
+import { nav, socials } from "@/content/site";
 import { LogoMark, Wordmark } from "@/components/ui/Logo";
 import { Icon } from "@/components/ui/Icon";
 import { SocialLink } from "@/components/ui/BrandBadge";
+import { bookingMailto } from "@/lib/mail";
+import { EmailText } from "@/components/ui/EmailText";
 import { EASE, cn } from "@/lib/motion";
 
 export function Header() {
@@ -159,8 +161,8 @@ export function Header() {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.6 }}
               >
-                <a href={`mailto:${site.email}`} className="block break-all font-display text-xl font-semibold text-marigold">
-                  {site.email}
+                <a href={bookingMailto} className="block font-display text-xl font-semibold text-marigold">
+                  <EmailText />
                 </a>
                 <div className="mt-5 flex flex-wrap gap-3">
                   {socials.map((s) => (

@@ -4,6 +4,8 @@ import { LogoMark } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/Container";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { BrandBadge, SocialLink } from "@/components/ui/BrandBadge";
+import { bookingMailto } from "@/lib/mail";
+import { EmailText } from "@/components/ui/EmailText";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -59,8 +61,8 @@ export function Footer() {
             </div>
             <div className="col-span-2 sm:col-span-1">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-marigold">Bookings</p>
-              <a href={`mailto:${site.email}`} className="mt-4 block break-all font-display text-lg font-semibold hover:text-marigold">
-                {site.email}
+              <a href={bookingMailto} className="mt-4 block font-display text-lg font-semibold hover:text-marigold">
+                <EmailText />
               </a>
               <CopyEmail className="mt-4" />
             </div>

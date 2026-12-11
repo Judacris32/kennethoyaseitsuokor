@@ -9,7 +9,7 @@ export const site = {
   url: "https://[DOMAIN]",
   description:
     "Ojujucalaba (Kenneth Oyase Itsuokor) is a Nigerian Afro-fusion singer, songwriter and recording artist, and winner of Best New Afro-Fusion Artist at the 2025 Galaxy Music Awards.",
-  email: "[BOOKING EMAIL]",
+  email: "Ojujucalabamusic@gmail.com",
 };
 
 import type { Brand } from "@/lib/brand-icons";

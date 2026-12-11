@@ -11,7 +11,7 @@ import { AwardSpotlight, PressCards } from "@/components/sections/Shared";
 import { LightboxGrid } from "@/components/media/Lightbox";
 import { heroes, flyers, gallery } from "@/content/images";
 import { award, quickFacts } from "@/content/press";
-import { site } from "@/content/site";
+import { pressMailto } from "@/lib/mail";
 
 export const metadata: Metadata = {
   title: "Press & Recognition",
@@ -53,7 +53,7 @@ export default function PressPage() {
               <SectionHeading align="left" kicker="For writers" title="Quick *facts*" className="max-w-none" intro="Everything you need to get the details right in a story or introduction." />
               <Reveal delay={0.2}>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Button href={`mailto:${site.email}?subject=Press%20enquiry`} variant="ink" icon="mail">
+                  <Button href={pressMailto} variant="ink" icon="mail">
                     Press enquiries
                   </Button>
                   <Button href={award.source} variant="ghost-dark" icon="external">

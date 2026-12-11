@@ -5,11 +5,13 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { CopyEmail } from "@/components/ui/CopyEmail";
+import { EmailText } from "@/components/ui/EmailText";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { heroes } from "@/content/images";
-import { site, socials } from "@/content/site";
+import { socials } from "@/content/site";
+import { bookingGmail, bookingMailto } from "@/lib/mail";
 
 export const metadata: Metadata = {
   title: "Bookings",
@@ -34,7 +36,6 @@ const kinds = [
 
 
 export default function BookingsPage() {
-  const subject = encodeURIComponent("Booking enquiry: Ojujucalaba");
   return (
     <>
       <PageHero
@@ -42,7 +43,7 @@ export default function BookingsPage() {
         alt="A backstage corridor with flight cases and a microphone, stage lights glowing through the far door"
         kicker="Bookings"
         title="Let’s make it *happen*"
-        intro="Shows, features, private events and press. Email is the quickest way to reach the team."
+        intro="Shows, features, private events and press. Tap the button, fill in the blanks and hit send."
         crumbs={[{ label: "Home", href: "/" }, { label: "Bookings" }]}
       />
 
@@ -54,19 +55,22 @@ export default function BookingsPage() {
             </Reveal>
             <Reveal delay={0.1}>
               <a
-                href={`mailto:${site.email}?subject=${subject}`}
-                className="mt-5 block break-all font-display text-[clamp(1.9rem,6vw,4.6rem)] font-extrabold leading-none transition-colors duration-500 hover:text-cobalt"
+                href={bookingMailto}
+                className="mt-5 block font-display text-[clamp(2rem,5.4vw,3.9rem)] font-extrabold leading-[1.05] transition-colors duration-500 hover:text-cobalt"
               >
-                {site.email}
+                <EmailText />
               </a>
             </Reveal>
             <Reveal delay={0.2}>
               <div className="mt-9 flex flex-wrap justify-center gap-3">
                 <Magnetic>
-                  <Button href={`mailto:${site.email}?subject=${subject}`} variant="ink" size="lg" icon="mail">
+                  <Button href={bookingMailto} variant="ink" size="lg" icon="mail">
                     Write an email
                   </Button>
                 </Magnetic>
+                <Button href={bookingGmail} variant="ghost-dark" size="lg" icon="external">
+                  Open in Gmail
+                </Button>
                 <CopyEmail tone="light" className="py-3.5" />
               </div>
             </Reveal>
@@ -93,7 +97,7 @@ export default function BookingsPage() {
           <SectionHeading
             kicker="Before you write"
             title="What to *include*"
-            intro="Put these in your first email and you'll save a few rounds of back and forth."
+            intro="The email opens with these already listed, so you just fill them in."
           />
           <StaggerGroup className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {checklist.map((c, i) => (
